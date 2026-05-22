@@ -1,0 +1,4 @@
+Analyze the title and opening-hook patterns in the real collected posts below. Return strict JSON only with summary, style_dimensions, story_core, viral_titles, creation_rules, and format_prompt. Focus on reusable headline templates and emotional triggers.
+
+Collected posts:
+{articles}

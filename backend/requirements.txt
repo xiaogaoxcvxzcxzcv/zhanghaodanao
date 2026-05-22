@@ -1,0 +1,11 @@
+fastapi>=0.115.0
+uvicorn>=0.34.0
+pydantic>=2.10.0
+httpx>=0.28.0
+jieba>=0.42.0
+python-multipart>=0.0.18
+yt-dlp>=2026.3.17
+cloakbrowser>=0.3.28
+playwright>=1.48.0
+pytest>=8.0.0
+# pyseekdb / contextgem / openai 暂未使用，Python 3.14 不兼容，待后续按需引入

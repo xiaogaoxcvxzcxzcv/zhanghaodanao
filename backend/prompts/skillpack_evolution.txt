@@ -1,0 +1,4 @@
+Analyze the traffic core in the real collected posts below and design an evolved skill pack. Return strict JSON only with summary, style_dimensions, story_core, viral_titles, creation_rules, format_prompt, evolution_paths, innovation_directions, and differentiation.
+
+Collected posts:
+{articles}

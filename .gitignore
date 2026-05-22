@@ -1,0 +1,56 @@
+# ============================================================
+# 岗哥助手 .gitignore
+# 更新：2026-04-28 — 清理后统一规范
+# ============================================================
+
+# 依赖
+node_modules/
+**/node_modules/
+
+# 构建产物
+dist/
+build/
+target/
+.next/
+*.msi
+*.exe
+*.tsbuildinfo
+
+# 环境变量和密钥
+.env
+.env.local
+certs/
+
+# IDE
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 调试和临时文件（全部归入 _debug/）
+_debug/
+
+# 废弃/旧架构归档
+_archive/
+
+# 生成的图片
+generated-images/
+
+# Coze部署配置
+.coze/
+.cozeproj/
+
+# Python caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local runtime data
+data/**/*.db
+data/*.db
+*.log
+
+# Build leftovers
+*.rlib

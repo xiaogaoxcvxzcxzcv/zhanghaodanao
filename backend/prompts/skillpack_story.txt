@@ -1,0 +1,4 @@
+Extract the story engine from the real collected posts below. Return strict JSON only with summary, style_dimensions, story_core, viral_titles, creation_rules, and format_prompt. Focus on character, conflict, emotional arc, turning point, and resolution.
+
+Collected posts:
+{articles}

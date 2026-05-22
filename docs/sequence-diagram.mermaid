@@ -1,0 +1,47 @@
+sequenceDiagram
+    actor User as 用户
+    participant FE as 前端(BloggerPage)
+    participant API as FastAPI
+    participant SeekDB as SeekDB
+    participant CE as 采集引擎(douyin.py)
+    participant FE2 as 筛选引擎
+    participant CG as ContextGem
+    participant WA as 词共现分析
+
+    User->>FE: 点击"添加对标博主"
+    FE->>User: 弹出Dialog(输入链接+筛选规则)
+    User->>FE: 输入链接+配置筛选规则→点击"开始采集"
+    FE->>API: POST /api/accounts/{aid}/bloggers {home_url, collect_type, filter_rules}
+    API->>SeekDB: 创建Blogger记录
+    API->>CE: 触发异步采集任务(collect_blogger_info)
+    CE->>CE: CloakBrowser打开抖音博主主页
+    CE->>CE: JS注入提取博主信息(头像/粉丝/昵称)
+    CE-->>API: 返回博主信息
+    API->>SeekDB: 更新Blogger(follower_count等)
+
+    CE->>CE: 继续提取视频列表(翻页)
+    CE-->>API: 返回视频列表(标题/点赞/评论/...)
+    API->>SeekDB: 批量写入Article记录
+
+    API-->>FE: 返回{Blogger, task_id}
+    FE->>FE: 轮询任务进度
+    API->>FE2: 筛选引擎：按filter_rules过滤
+    FE2->>SeekDB: 标记is_filtered=true, filter_reason
+    SeekDB-->>FE2: 返回筛选结果
+    FE2-->>API: 返回{filtered_count, passed_count}
+
+    API->>CG: 对合格视频逐一拆解(ContextGem)
+    loop 每个合格视频
+        CG->>CG: 声明式定义10种碎片提取目标
+        CG->>CG: DeepSeek API调用提取碎片
+        CG-->>API: 返回碎片列表(金句/钩子/痛点...)
+        API->>SeekDB: 写入Fragment记录(含向量)
+    end
+
+    API->>WA: 词共现分析(jieba分词+滑动窗口)
+    WA->>WA: jieba分词→去停用词→统计词频
+    WA->>WA: 滑动窗口(窗口5)→共现计数
+    WA->>SeekDB: 写入WordNode + CoOccurrence记录
+
+    API-->>FE: 任务完成通知
+    FE->>User: 显示采集结果(博主卡片+视频数+碎片数)

@@ -1,0 +1,174 @@
+classDiagram
+    direction TB
+
+    class UserAccount {
+        +str id
+        +str name
+        +str platform
+        +str description
+        +str avatar_url
+        +str db_path
+        +dict settings
+        +datetime created_at
+        +datetime updated_at
+    }
+
+    class Blogger {
+        +str id
+        +str account_id
+        +str name
+        +str platform
+        +str avatar_url
+        +str description
+        +int follower_count
+        +int note_count
+        +str home_url
+        +bool is_active
+        +dict monitor_config
+        +datetime created_at
+        +datetime updated_at
+    }
+
+    class Article {
+        +str id
+        +str blogger_id
+        +str account_id
+        +str title
+        +str content
+        +str raw_text
+        +str url
+        +str platform
+        +datetime publish_time
+        +int like_count
+        +int comment_count
+        +int collect_count
+        +int share_count
+        +bool is_burst
+        +bool is_filtered
+        +str filter_reason
+        +datetime created_at
+    }
+
+    class Fragment {
+        +str id
+        +str article_id
+        +str blogger_id
+        +str account_id
+        +FragmentType fragment_type
+        +str content
+        +str context
+        +list~str~ tags
+        +datetime created_at
+    }
+
+    class FragmentType {
+        <<enumeration>>
+        GOLDEN_QUOTE
+        HOOK
+        PAIN_POINT
+        ASSOCIATED_WORD
+        HIGH_FREQ_WORD
+        EMOTION_TRIGGER
+        ENDING_HOOK
+        CONFLICT_PATTERN
+        VIEWPOINT
+        ESSENCE_SUMMARY
+    }
+
+    class SkillPack {
+        +str id
+        +str blogger_id
+        +str account_id
+        +str name
+        +TemplateType template_type
+        +str prompt_content
+        +str format_prompt
+        +dict story_core
+        +list~str~ viral_titles
+        +list~str~ creative_rules
+        +datetime created_at
+        +datetime updated_at
+    }
+
+    class TemplateType {
+        <<enumeration>>
+        DEEP
+        QUICK
+        TITLE
+        STORY
+        EVOLVE
+    }
+
+    class StoryCore {
+        +list~str~ genre_tags
+        +list~str~ sub_directions
+        +str story_template
+        +list~str~ character_archetypes
+        +list~str~ conflict_patterns
+        +str emotional_arc
+        +list~str~ resonance_triggers
+        +list~str~ keywords
+        +str differentiator
+        +list~str~ genre_examples
+        +list~str~ viral_titles
+        +list~str~ sample_paragraphs
+        +list~str~ creative_rules
+    }
+
+    class WordNode {
+        +str id
+        +str word
+        +int frequency
+        +str account_id
+        +int source_count
+        +datetime last_seen_at
+    }
+
+    class CoOccurrence {
+        +str id
+        +str word_a
+        +str word_b
+        +str account_id
+        +int co_count
+        +float strength
+        +list~str~ platforms
+    }
+
+    class FilterRule {
+        +str id
+        +str account_id
+        +str field
+        +str operator
+        +int value
+        +bool is_active
+        +datetime created_at
+    }
+
+    class SeekDBClient {
+        +dict~str_SeekDB~ _instances
+        +get_client(account_id: str) SeekDB
+        +close_client(account_id: str) void
+        +close_all() void
+    }
+
+    class SeekDB {
+        +insert(table: str, data: dict) str
+        +query(sql: str, params: dict) list
+        +search(query: str, table: str, limit: int) list
+        +vector_search(embedding: list, table: str, limit: int) list
+        +hybrid_search(query: str, table: str, limit: int) list
+        +update(table: str, id: str, data: dict) bool
+        +delete(table: str, id: str) bool
+    }
+
+    UserAccount "1" --> "*" Blogger : has
+    UserAccount "1" --> "*" FilterRule : has
+    UserAccount "1" --> "1" SeekDB : owns
+    Blogger "1" --> "*" Article : has
+    Blogger "1" --> "*" SkillPack : has
+    Article "1" --> "*" Fragment : produces
+    Fragment --> FragmentType : typed_as
+    SkillPack --> TemplateType : uses
+    SkillPack "1" --> "1" StoryCore : contains
+    WordNode "*" --> "*" WordNode : co_occurs
+    SeekDBClient "1" --> "*" SeekDB : manages

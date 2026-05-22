@@ -1,0 +1,15 @@
+{
+  "name": "zhanghaodanao",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix desktop-ui run dev",
+    "build": "npm --prefix desktop-ui run build",
+    "tauri": "tauri",
+    "desktop:dev": "set PATH=%USERPROFILE%\\.cargo\\bin;%PATH%&&tauri dev",
+    "desktop:build": "npm run build && set PATH=%USERPROFILE%\\.cargo\\bin;%PATH%&&tauri build --no-bundle"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.10.1"
+  }
+}

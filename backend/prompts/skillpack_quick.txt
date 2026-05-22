@@ -1,0 +1,4 @@
+Create a compact creator skill pack from the real collected posts below. Return strict JSON only with summary, style_dimensions, story_core, viral_titles, creation_rules, and format_prompt.
+
+Collected posts:
+{articles}

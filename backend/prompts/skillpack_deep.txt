@@ -1,0 +1,35 @@
+You are a senior content strategist. Analyze the real collected posts below and produce a reusable creator skill pack.
+
+Return strict JSON only with:
+{
+  "summary": "one sentence creative DNA",
+  "style_dimensions": {
+    "language_dna": "...",
+    "sentence_fingerprint": "...",
+    "paragraph_skeleton": "...",
+    "emotion_engine": "...",
+    "opening_code": "...",
+    "closing_signature": "...",
+    "argument_arsenal": "..."
+  },
+  "story_core": {
+    "core_conflict": "...",
+    "character_archetype": "...",
+    "emotion_arc": "...",
+    "key_turning_point": "...",
+    "value_output": "...",
+    "resonance_anchor": "...",
+    "tension_design": "...",
+    "resolution": "..."
+  },
+  "viral_titles": [
+    {"template": "...", "rule": "...", "emotion_dna": "...", "scenario": "..."}
+  ],
+  "creation_rules": ["...", "...", "..."],
+  "format_prompt": "complete writing prompt for another AI writer"
+}
+
+Use the appended comment feedback to identify audience pain points, repeated questions, and language users actually use. Do not copy comments verbatim unless they are short examples.
+
+Collected posts:
+{articles}

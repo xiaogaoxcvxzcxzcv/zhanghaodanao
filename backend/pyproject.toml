@@ -1,0 +1,23 @@
+[project]
+name = "zhanghaodanao-backend"
+version = "0.1.0"
+description = "账号智慧大脑 Python 后端"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn>=0.34.0",
+    "pydantic>=2.10.0",
+    "httpx>=0.28.0",
+    "pyseekdb>=0.1.0",
+    "contextgem>=1.0.0",
+    "jieba>=0.42.0",
+    "openai>=1.60.0",
+    "python-multipart>=0.0.18",
+]
+
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
