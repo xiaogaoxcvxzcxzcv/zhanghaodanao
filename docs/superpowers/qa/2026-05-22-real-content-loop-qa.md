@@ -11,6 +11,7 @@ Date: 2026-05-22
   - Result: `22 passed in 0.91s`.
 - [x] `npm run build`
   - Result: `tsc --noEmit && vite build` completed successfully.
+  - Latest frontend build after the AccountPage routing fix transformed 1717 modules and exited successfully.
 - [ ] `npm run tauri -- info`
   - Result: not cleanly completed in this terminal session.
   - First run failed because PowerShell execution policy blocked `npm.ps1`.
@@ -20,8 +21,17 @@ Date: 2026-05-22
 
 ## Manual Real Collection Acceptance
 
-- [ ] Backend started on `http://localhost:18082`.
-- [ ] Frontend started on `http://localhost:5173`.
+- [x] Backend started on `http://localhost:18082`.
+  - Result: `GET /api/v1/health` returned `{ status: "ok", service: "zhanghaodanao-api" }`.
+- [x] Frontend started on `http://localhost:5173`.
+  - Result: built SPA loaded in the in-app browser.
+- [x] Real collection UI entry is wired to the new flow.
+  - Result: `AccountPage` now renders `BloggerPage` for the AI employee view.
+  - Verified UI shows `真实采集博主` and the dialog fields `抖音主页链接`, `最大作品数`, and `采集后自动生成默认技能包`.
+  - Screenshot: `docs/superpowers/qa/real-collect-dialog.png`.
+- [x] ASR and comment settings UI is visible.
+  - Result: Settings shows ASR API Key, Base URL, model, language, max file MB, `测试 ASR`, and comment collection limits.
+  - Screenshot: `docs/superpowers/qa/asr-settings.png`.
 - [ ] ASR API key saved in Settings.
 - [ ] ASR test succeeded.
 - [ ] Input Douyin creator homepage URL.
